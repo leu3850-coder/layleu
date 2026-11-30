@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A food, fast food, bakery, coffee, or craft drink item sold by Alder & Grain.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Soup & Noodles",
+            "Hot Pot",
+            "Sandwiches",
+            "Salads",
+            "Fast Food",
+            "Kitchen Plates",
+            "Bakery",
+            "Coffee & Matcha",
+            "Milk Tea & Boba",
+            "Frappes",
+            "Craft Drinks"
+          ]
+        },
+        "price": { "type": "number" },
+        "description": { "type": "string", "minLength": 4, "maxLength": 280 },
+        "longDescription": { "type": "string", "minLength": 4, "maxLength": 600 },
+        "image": { "type": "string", "maxLength": 300 },
+        "artwork": { "type": "string", "maxLength": 40 },
+        "prepMinutes": { "type": "integer" },
+        "calories": { "type": "integer" },
+        "dietary": { "type": "array" },
+        "ingredients": { "type": "array" },
+        "featuredTag": { "type": "string", "maxLength": 40 },
+        "inStock": { "type": "boolean" },
+        "optionGroups": { "type": "array" },
+        "addons": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "price",
+        "description",
+        "longDescription",
+        "prepMinutes",
+        "calories",
+        "dietary",
+        "ingredients",
+        "inStock",
+        "optionGroups",
+        "addons",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile storing saved contact and delivery preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "defaultAddress": { "type": "string", "maxLength": 200 },
+        "defaultPostalCode": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registry of authorized store administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A placed customer food and drink order for pickup or local delivery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "customerUid": { "type": "string", "minLength": 6, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "fulfillment": { "type": "string", "enum": ["delivery", "pickup"] },
+        "scheduledWindow": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "paymentMethod": { "type": "string", "enum": ["card_on_arrival", "cash_on_delivery"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Order Confirmed",
+            "Preparing in Kitchen",
+            "Ready for Pickup",
+            "Out for Delivery",
+            "Completed",
+            "Cancelled"
+          ]
+        },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "tip": { "type": "number" },
+        "total": { "type": "number" },
+        "customer": { "type": "object" },
+        "promoCode": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "customerUid",
+        "customerEmail",
+        "fulfillment",
+        "scheduledWindow",
+        "paymentMethod",
+        "status",
+        "items",
+        "subtotal",
+        "discount",
+        "deliveryFee",
+        "tip",
+        "total",
+        "customer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global storefront operational configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "storeOpen": { "type": "boolean" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "baseDeliveryFee": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 30 },
+        "promoDiscountPercent": { "type": "number" },
+        "announcementText": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeOpen",
+        "freeDeliveryThreshold",
+        "baseDeliveryFee",
+        "promoCode",
+        "promoDiscountPercent",
+        "announcementText",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Publicly readable culinary catalog managed by administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer PII and saved delivery preferences, readable only by the owner or an admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authoritative RBAC administrator allowlist."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders; readable and queryable by the owning customer or admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront configuration such as open status, delivery threshold, and active promo."
+    }
+  }
+}

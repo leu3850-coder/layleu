@@ -1,0 +1,6 @@
+{
+  "name": "Alder & Grain",
+  "description": "Artisanal kitchen, sourdough bakery, and craft beverage bar for local pickup and delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
